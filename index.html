@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawtrail — Find trusted care for your pet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- ADD THIS EXTRA STYLE FOR THE HERO IMAGE -->
+<style>
+  /* Hero with image layout */
+  .hero-band {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 56px 0 44px;
+  }
+
+  .hero-image {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(38, 49, 43, 0.12);
+    transition: transform 0.3s ease;
+  }
+
+  .hero-image:hover {
+    transform: scale(1.01);
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 4/3;
+  }
+
+  /* Responsive */
+  @media (max-width: 800px) {
+    .hero-band {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .hero-image {
+      order: -1;
+      max-height: 300px;
+    }
+    .hero-image img {
+      aspect-ratio: 16/9;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-image {
+      max-height: 200px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG SPRITE (unchanged) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 24 24"><path d="M12 13c-2.8 0-5.5 2.4-5.5 5.5C6.5 20.4 8 22 10 22c1 0 1.4-.4 2-.4s1 .4 2 .4c2 0 3.5-1.6 3.5-3.5 0-3.1-2.7-5.5-5.5-5.5zM5 11c1.4 0 2.5-1.3 2.5-3S6.4 5 5 5 2.5 6.3 2.5 8 3.6 11 5 11zm14 0c1.4 0 2.5-1.3 2.5-3s-1.1-3-2.5-3-2.5 1.3-2.5 3 1.1 3 2.5 3zm-9.7-1.5c1.5 0 2.7-1.5 2.7-3.3S10.8 3 9.3 3 6.6 4.4 6.6 6.2s1.2 3.3 2.7 3.3zm9.4 0c1.5 0 2.7-1.5 2.7-3.3S20.2 3 18.7 3 16 4.4 16 6.2s1.2 3.3 2.7 3.3z"/></symbol>
+  <symbol id="dog" viewBox="0 0 24 24"><path d="M4 10c-1 0-2 .8-2 2 0 1.5 1.5 2 2.5 2h.5v3c0 1.7 1.3 3 3 3h6c1.7 0 3-1.3 3-3v-3.3c1.2-.6 2-1.9 2-3.4V8l2-2-1-3-3 1.5C15.8 3.5 14 3 12 3c-3 0-5.5 1.3-7 3.5L3 8l1 2z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.5 8 2 4.5 5.6 4c2-.3 3.7.6 4.9 2.2C11.7 4.6 13.4 3.7 15.4 4c3.6.5 5.1 4 3.6 7.7C16.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+</svg>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="headbar">
+    <div class="logo" id="logo-home" role="button" tabindex="0" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="#C1673A"><use href="#paw"/></svg>
+      <h1>Pawtrail</h1>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">☰</button>
+    <nav id="main-nav">
+      <button class="active" data-view="home">Home</button>
+      <button data-view="find">Find Care</button>
+      <button data-view="pets">My Pets</button>
+      <button data-view="signup">Sign Up</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HOME VIEW ===== -->
+<section class="view active" id="view-home" role="tabpanel">
+  
+  <!-- HERO BAND - FIXED -->
+  <div class="hero-band">
+    <div class="wrap" style="padding:0;">
+      <div class="eyebrow mono">Trusted care, close to home</div>
+      <h2>Find a <em>loving</em><br>sitter for your pet</h2>
+      <p class="sub">Search trusted local caregivers for walks, sitting, boarding and grooming — booked in minutes, backed by real reviews.</p>
+
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--ink-soft);margin:auto 4px;flex:none;"><use href="#map"/></svg>
+        <input type="text" id="hero-search-input" placeholder="Search by name, neighborhood or zip...">
+        <div class="divider-v"></div>
+        <select id="hero-service-select">
+          <option value="All">All services</option>
+          <option>Dog Walking</option>
+          <option>Pet Sitting</option>
+          <option>Boarding</option>
+          <option>Grooming</option>
+        </select>
+        <button class="btn btn-primary" id="hero-search-btn">Search</button>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></div><div><h3>10k+</h3><span class="mono">Happy pets</span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24"><use href="#shield"/></svg></div><div><h3>2.5k+</h3><span class="mono">Verified sitters</span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24"><use href="#paw"/></svg></div><div><h3>40+</h3><span class="mono">Cities covered</span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24"><use href="#check"/></svg></div><div><h3>98%</h3><span class="mono">Satisfaction</span></div></div>
+      </div>
+    </div>
+
+    <!-- HERO IMAGE - FIXED -->
+    <div class="hero-image">
+      <img 
+        src="https://koala.sh/api/image/v2-7jc2n-jsj0m.jpg?width=800&height=600&dream" 
+        alt="Happy dog playing with owner in a park" 
+        loading="lazy"
+        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23F1ECDD%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%22200%22 y=%22150%22 text-anchor=%22middle%22 font-family=%22Inter%22 font-size=%2224%22 fill=%22%235B6459%22%3E🐾 Dog Image%3C/text%3E%3C/svg%3E'"
+      >
+    </div>
+  </div>
+
+  <!-- REST OF THE PAGE (unchanged from here) -->
+  <div class="wrap">
+    <div class="trail">
+      <div class="steps">
+        <div class="step">
+          <div class="paw-marker"><svg viewBox="0 0 24 24"><use href="#paw"/></svg></div>
+          <div class="step-text"><div class="mono">Step 01</div><h3>Build your pet's profile</h3><p>Photo, breed, age, feeding schedule and any quirks a caregiver should know before day one.</p></div>
+        </div>
+        <div class="step">
+          <div class="paw-marker"><svg viewBox="0 0 24 24"><use href="#paw"/></svg></div>
+          <div class="step-text"><div class="mono">Step 02</div><h3>Browse sitters nearby</h3><p>Filter by service, rate and specialty. Read reviews from other owners in your neighborhood.</p></div>
+        </div>
+        <div class="step">
+          <div class="paw-marker"><svg viewBox="0 0 24 24"><use href="#paw"/></svg></div>
+          <div class="step-text"><div class="mono">Step 03</div><h3>Book & message directly</h3><p>Pick a date and time, add notes, and chat with your caregiver before they ever meet your pet.</p></div>
+        </div>
+        <div class="step">
+          <div class="paw-marker"><svg viewBox="0 0 24 24"><use href="#paw"/></svg></div>
+          <div class="step-text"><div class="mono">Step 04</div><h3>Rate the visit</h3><p>Leave a review to help other owners find the right fit — and help great sitters get noticed.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Newly joined sitters</h2>
+      <span class="mono">Nearby · This week</span>
+    </div>
+    <div class="grid" id="home-caregivers"></div>
+
+    <div class="testimonial">
+      <h3>"She sent photo updates from every single walk. My anxious rescue actually looks forward to Tuesdays now."</h3>
+      <p>— Real feedback from a Pawtrail pet owner, three months into weekly walks.</p>
+      <div class="avatar-row" id="testimonial-avatars"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FIND CARE VIEW ===== -->
+<section class="view" id="view-find" role="tabpanel">
+  <div class="wrap" style="padding-top:48px;">
+    <h2 style="font-size:30px;margin-bottom:6px;">Find a caregiver</h2>
+    <p style="color:var(--ink-soft);margin:0 0 26px;">Browse trusted people who care for pets near you.</p>
+    <div class="search-row"><input type="text" placeholder="Search by name or neighborhood..." id="search-input" aria-label="Search caregivers"></div>
+    <div class="filters" id="filter-chips" role="tablist"></div>
+    <div class="grid" id="find-caregivers"></div>
+  </div>
+</section>
+
+<!-- ===== MY PETS VIEW ===== -->
+<section class="view" id="view-pets" role="tabpanel">
+  <div class="wrap" style="max-width:640px;padding-top:48px;">
+    <h2 style="font-size:30px;margin-bottom:6px;">My pets</h2>
+    <p style="color:var(--ink-soft);margin:0 0 26px;">Care instructions your caregiver will see when you book.</p>
+    <div id="pet-list"></div>
+    <div class="add-pet-box">
+      <h3>Add a pet</h3>
+      <form id="add-pet-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group"><label for="pf-name">Name</label><input id="pf-name" placeholder="Biscuit" required></div>
+          <div class="form-group"><label for="pf-species">Species</label>
+            <select id="pf-species"><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option><option>Other</option></select>
+          </div>
+          <div class="form-group"><label for="pf-breed">Breed</label><input id="pf-breed" placeholder="Golden Retriever"></div>
+          <div class="form-group"><label for="pf-age">Age</label><input id="pf-age" placeholder="3 years"></div>
+        </div>
+        <div class="form-group"><label for="pf-notes">Care instructions</label><textarea id="pf-notes" placeholder="Feeds twice a day, nervous around bikes, loves the dog park on 5th..."></textarea></div>
+        <button type="submit" class="btn btn-primary" id="add-pet-btn">Add pet profile</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SIGNUP VIEW ===== -->
+<section class="view" id="view-signup" role="tabpanel">
+  <div class="wrap" style="max-width:640px;padding-top:48px;">
+    <h2 style="font-size:30px;margin-bottom:6px;">Join Pawtrail</h2>
+    <p style="color:var(--ink-soft);margin:0 0 26px;">Tell us which side of the leash you're on.</p>
+    <div class="path-grid">
+      <div class="path-card" id="path-owner" role="button" tabindex="0"><svg viewBox="0 0 24 24"><use href="#dog"/></svg><h3>I'm a pet owner</h3><p>Find and book trusted caregivers for walks, sitting and more.</p></div>
+      <div class="path-card" id="path-caregiver" role="button" tabindex="0"><svg viewBox="0 0 24 24"><use href="#paw"/></svg><h3>I'm a caregiver</h3><p>Offer your services, set your rates, and get booked by local owners.</p></div>
+    </div>
+    <div class="signup-form" id="signup-form" style="display:none;">
+      <form id="signup-form-element" onsubmit="return false;">
+        <div class="form-group"><label for="signup-name">Full name</label><input id="signup-name" placeholder="Jordan Alvarez" required></div>
+        <div class="form-group"><label for="signup-email">Email</label><input id="signup-email" placeholder="you@email.com" type="email" required></div>
+        <div class="form-group"><label for="signup-neighborhood">Neighborhood</label><input id="signup-neighborhood" placeholder="Park Slope, Brooklyn"></div>
+        <div id="caregiver-extra" style="display:none;">
+          <div class="form-group"><label for="signup-service">Services offered</label>
+            <select id="signup-service"><option>Dog walking</option><option>Pet sitting</option><option>Boarding</option><option>Grooming</option></select>
+          </div>
+          <div class="form-group"><label for="signup-rate">Rate per visit</label><input id="signup-rate" placeholder="$28"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:20px;width:100%;" id="signup-submit-btn">Create profile</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="logo"><svg viewBox="0 0 24 24" fill="#C1673A"><use href="#paw"/></svg><h1>Pawtrail</h1></div>
+      <p>Connecting pet owners with trusted local caregivers — walks, sitting, boarding and grooming, all in one place.</p>
+    </div>
+    <div>
+      <p class="mono" style="color:var(--bg);margin-bottom:10px;">Prototype interface</p>
+      <p>No real bookings are made here. Built as a design reference. 🐾</p>
+    </div>
+  </div>
+  <div class="footer-note">© 2026 Pawtrail — a prototype interface.</div>
+</footer>
+
+<!-- ===== MODAL ===== -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="modal" id="modal-content"></div></div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast" role="alert"><svg viewBox="0 0 24 24"><use href="#check"/></svg><span id="toast-text"></span></div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const caregivers = [
+  {name:"Amanda Cole", initials:"AC", color:"#C1673A", tags:["Dog Walking","Boarding"], rate:"$28/visit", rating:4.9, reviews:38, location:"Park Slope · 0.6 mi", bio:"Five years walking and boarding dogs across the East Side. Certified in pet first-aid, big-dog specialist, and very patient with anxious pups."},
+  {name:"Tobias Ade", initials:"TA", color:"#7C8B6E", tags:["Pet Sitting","Grooming"], rate:"$35/visit", rating:4.8, reviews:52, location:"Fort Greene · 1.1 mi", bio:"Former vet tech turned full-time sitter. I handle medication schedules, senior pets, and post-surgery care with extra attention."},
+  {name:"Nora Bellamy", initials:"NB", color:"#C99A32", tags:["Dog Walking"], rate:"$22/visit", rating:5.0, reviews:21, location:"Prospect Heights · 0.4 mi", bio:"Daily walker for small and medium dogs. I send photo updates every visit so you never have to wonder how the walk went."},
+  {name:"Femi Oak", initials:"FO", color:"#9E4F2A", tags:["Boarding","Pet Sitting"], rate:"$55/night", rating:4.7, reviews:64, location:"Bed-Stuy · 1.8 mi", bio:"Overnight boarding in a fenced backyard with two friendly resident dogs. Great for pets who do better with company."},
+  {name:"Camila Reyes", initials:"CR", color:"#5F6E52", tags:["Grooming"], rate:"$45/session", rating:4.9, reviews:29, location:"Clinton Hill · 0.9 mi", bio:"Mobile grooming — I come to you. Baths, trims, nail care, and de-shedding treatments for dogs and cats."},
+  {name:"Sean Ibrahim", initials:"SI", color:"#B5533C", tags:["Dog Walking","Pet Sitting"], rate:"$25/visit", rating:4.6, reviews:17, location:"Windsor Terrace · 1.3 mi", bio:"Weekend and evening availability. I'm best with high-energy dogs who need a real run, not just a stroll."},
+];
+
+let myPets = [
+  {name:"Biscuit", species:"Dog", breed:"Golden Retriever", age:"3 years", notes:"Feeds twice daily, nervous around bikes, loves the dog park."},
+];
+
+let activeFilter = "All";
+let selectedPath = null;
+let toastTimer;
+
+/* ============================================================
+   RENDER HELPERS
+   ============================================================ */
+function cgCard(c){
+  return `<div class="card" data-name="${c.name}">
+    <div class="avatar" style="background:${c.color}">${c.initials}</div>
+    <div class="cg-name">${c.name}</div>
+    <div class="cg-location">${c.location}</div>
+    <div class="tag-row">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div class="cg-meta"><span class="stars">★ ${c.rating} <span style="color:var(--ink-soft)">(${c.reviews})</span></span><span class="rate">${c.rate}</span></div>
+  </div>`;
+}
+
+function renderHome(){
+  document.getElementById('home-caregivers').innerHTML = caregivers.slice(0,3).map(cgCard).join('');
+  document.getElementById('testimonial-avatars').innerHTML = caregivers.slice(0,4).map(c =>
+    `<div class="mini" style="background:${c.color}">${c.initials}</div>`).join('');
+}
+
+function renderFind(){
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const filtered = caregivers.filter(c =>
+    (activeFilter === "All" || c.tags.includes(activeFilter)) &&
+    (c.name.toLowerCase().includes(q) || c.location.toLowerCase().includes(q))
+  );
+  document.getElementById('find-caregivers').innerHTML = filtered.map(cgCard).join('') ||
+    `<p style="color:var(--ink-soft);text-align:center;padding:40px;">No caregivers match that search.</p>`;
+}
+
+function buildFilterChips(){
+  const allTags = ["All","Dog Walking","Pet Sitting","Boarding","Grooming"];
+  document.getElementById('filter-chips').innerHTML = allTags.map(t =>
+    `<div class="chip ${t==='All'?'active':''}" data-tag="${t}">${t}</div>`).join('');
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      activeFilter = chip.dataset.tag;
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === chip));
+      renderFind();
+    });
+  });
+}
+
+function petIcon(species){
+  const icons = {Cat:'🐱', Bird:'🐦', Rabbit:'🐰', Dog:'🐾'};
+  return icons[species] || '🐾';
+}
+
+function renderPets(){
+  const container = document.getElementById('pet-list');
+  if(myPets.length === 0){
+    container.innerHTML = `<div class="empty-state"><p>No pets added yet. Add your first pet below!</p></div>`;
+    return;
+  }
+  container.innerHTML = myPets.map(p => `
+    <div class="pet-card">
+      <div class="pet-icon">${petIcon(p.species)}</div>
+      <div><h3>${p.name}</h3><div class="mono">${p.breed} · ${p.age}</div><p>${p.notes || 'No care notes yet.'}</p></div>
+    </div>`).join('');
+}
+
+function showToast(text){
+  document.getElementById('toast-text').textContent = text;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function openCaregiver(name){
+  const c = caregivers.find(x => x.name === name);
+  if(!c) return;
+  document.getElementById('modal-content').innerHTML = `
+    <button class="modal-close" id="modal-close-btn">✕</button>
+    <div class="avatar" style="background:${c.color}">${c.initials}</div>
+    <h3>${c.name}</h3>
+    <div class="cg-location" style="margin-bottom:6px;">${c.location}</div>
+    <div class="tag-row" style="justify-content:flex-start;">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div class="cg-meta" style="justify-content:flex-start;border:none;padding:0;margin-top:10px;"><span class="stars">★ ${c.rating} <span style="color:var(--ink-soft)">(${c.reviews} reviews)</span></span><span class="rate" style="margin-left:16px;">${c.rate}</span></div>
+    <p class="bio">${c.bio}</p>
+    <hr class="divider">
+    <h3 style="font-size:16px;margin-bottom:10px;">Book ${c.name.split(' ')[0]}</h3>
+    <div class="form-group"><label>Which pet</label>
+    <select id="bk-pet">${myPets.map(p=>`<option>${p.name}</option>`).join('') || '<option>Add a pet first</option>'}</select></div>
+    <div class="form-group"><label>Date</label><input type="date" id="bk-date"></div>
+    <div class="form-group"><label>Time</label><input type="time" id="bk-time"></div>
+    <div class="form-group"><label>Note for caregiver</label><textarea id="bk-notes" placeholder="Gate code, timing preferences, anything to know..."></textarea></div>
+    <button class="btn btn-primary" style="margin-top:16px;width:100%;" id="send-booking-btn" data-name="${c.name}">Send booking request</button>
+  `;
+  document.getElementById('overlay').classList.add('active');
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  document.getElementById('send-booking-btn').addEventListener('click', () => {
+    const pet = document.getElementById('bk-pet');
+    if(!pet || pet.value === 'Add a pet first'){ showToast('Please add a pet first'); return; }
+    const date = document.getElementById('bk-date');
+    if(!date.value){ showToast('Please select a date'); return; }
+    closeModal();
+    showToast(`Booking request sent to ${c.name.split(' ')[0]} 🐾`);
+  });
+}
+
+function closeModal(){ document.getElementById('overlay').classList.remove('active'); }
+
+function addPet(){
+  const name = document.getElementById('pf-name').value.trim();
+  if(!name){ showToast('Give your pet a name first'); return; }
+  myPets.push({
+    name,
+    species: document.getElementById('pf-species').value,
+    breed: document.getElementById('pf-breed').value || 'Mixed breed',
+    age: document.getElementById('pf-age').value || 'Unknown age',
+    notes: document.getElementById('pf-notes').value
+  });
+  ['pf-name','pf-breed','pf-age','pf-notes'].forEach(id => document.getElementById(id).value = '');
+  renderPets();
+  showToast(name + "'s profile was added 🐾");
+}
+
+function selectPath(path){
+  selectedPath = path;
+  document.getElementById('path-owner').classList.toggle('selected', path === 'owner');
+  document.getElementById('path-caregiver').classList.toggle('selected', path === 'caregiver');
+  document.getElementById('signup-form').style.display = 'block';
+  document.getElementById('caregiver-extra').style.display = path === 'caregiver' ? 'block' : 'none';
+  const btn = document.getElementById('signup-submit-btn');
+  btn.textContent = path === 'owner' ? 'Create owner profile' : 'Create caregiver profile';
+}
+
+function submitSignup(){
+  if(!selectedPath){ showToast('Pick a path above first'); return; }
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  if(!name || !email){ showToast('Please fill in your name and email'); return; }
+  showToast(selectedPath === 'owner' ? 'Welcome to Pawtrail 🐾' : 'Caregiver profile created — start getting booked 🐾');
+  document.getElementById('signup-name').value = '';
+  document.getElementById('signup-email').value = '';
+  document.getElementById('signup-neighborhood').value = '';
+  document.getElementById('signup-rate').value = '';
+}
+
+function showView(view){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  document.getElementById('main-nav').classList.remove('open');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ============================================================
+   EVENT WIRING
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  buildFilterChips();
+  renderHome();
+  renderFind();
+  renderPets();
+
+  // Navigation
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+  document.getElementById('logo-home').addEventListener('click', () => showView('home'));
+  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('main-nav').classList.toggle('open'));
+
+  // Modal
+  document.getElementById('overlay').addEventListener('click', e => { if(e.target.id === 'overlay') closeModal(); });
+
+  // Search
+  document.getElementById('search-input').addEventListener('input', renderFind);
+
+  // Add pet
+  document.getElementById('add-pet-btn').addEventListener('click', addPet);
+
+  // Signup
+  document.getElementById('path-owner').addEventListener('click', () => selectPath('owner'));
+  document.getElementById('path-caregiver').addEventListener('click', () => selectPath('caregiver'));
+  document.getElementById('signup-submit-btn').addEventListener('click', submitSignup);
+
+  // Hero search
+  document.getElementById('hero-search-btn').addEventListener('click', () => {
+    const term = document.getElementById('hero-search-input').value;
+    const service = document.getElementById('hero-service-select').value;
+    showView('find');
+    document.getElementById('search-input').value = term;
+    activeFilter = service;
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.tag === service));
+    renderFind();
+  });
+
+  document.getElementById('home-caregivers').addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if(card) openCaregiver(card.dataset.name);
+  });
+  document.getElementById('find-caregivers').addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if(card) openCaregiver(card.dataset.name);
+  });
+});
+</script>
+</body>
+</html>
