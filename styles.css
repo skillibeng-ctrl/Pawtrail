@@ -890,6 +890,13 @@ nav button:hover:not(.active) {
   box-shadow: 0 0 0 3px rgba(193, 103, 58, 0.1);
 }
 
+.search-empty {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
 /* ===== MODAL ===== */
 .overlay {
   position: fixed;

@@ -173,7 +173,7 @@
   <div class="wrap" style="padding-top:48px;">
     <h2 style="font-size:30px;margin-bottom:6px;">Find a caregiver</h2>
     <p style="color:var(--ink-soft);margin:0 0 26px;">Browse trusted people who care for pets near you.</p>
-    <div class="search-row"><input type="text" placeholder="Search by name or neighborhood..." id="search-input" aria-label="Search caregivers"></div>
+    <div class="search-row"><input type="search" placeholder="Search by name, service or neighborhood..." id="search-input" aria-label="Search caregivers"></div>
     <div class="filters" id="filter-chips" role="tablist"></div>
     <div class="grid" id="find-caregivers"></div>
   </div>
@@ -312,13 +312,15 @@ function renderHome(){
 }
 
 function renderFind(){
-  const q = document.getElementById('search-input').value.toLowerCase();
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
   const filtered = caregivers.filter(c =>
     (activeFilter === "All" || c.tags.includes(activeFilter)) &&
-    (c.name.toLowerCase().includes(q) || c.location.toLowerCase().includes(q))
+    (c.name.toLowerCase().includes(q) ||
+      c.location.toLowerCase().includes(q) ||
+      c.tags.some(tag => tag.toLowerCase().includes(q)))
   );
   document.getElementById('find-caregivers').innerHTML = filtered.map(cgCard).join('') ||
-    `<p style="color:var(--ink-soft);text-align:center;padding:40px;">No caregivers match that search.</p>`;
+    `<p class="search-empty" role="status">No caregivers match that search.</p>`;
 }
 
 function buildFilterChips(){
@@ -501,7 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Hero search
-  document.getElementById('hero-search-btn').addEventListener('click', () => {
+  const runHeroSearch = () => {
     const term = document.getElementById('hero-search-input').value;
     const service = document.getElementById('hero-service-select').value;
     showView('find');
@@ -509,6 +511,10 @@ document.addEventListener('DOMContentLoaded', () => {
     activeFilter = service;
     document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.tag === service));
     renderFind();
+  };
+  document.getElementById('hero-search-btn').addEventListener('click', runHeroSearch);
+  document.getElementById('hero-search-input').addEventListener('keydown', event => {
+    if(event.key === 'Enter') runHeroSearch();
   });
 
   document.getElementById('home-caregivers').addEventListener('click', e => {
