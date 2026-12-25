@@ -375,6 +375,12 @@ function showToast(text){
 function openCaregiver(name){
   const c = caregivers.find(x => x.name === name);
   if(!c) return;
+  const today = new Date();
+  const minDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0')
+  ].join('-');
   document.getElementById('modal-content').innerHTML = `
     <button class="modal-close" id="modal-close-btn">✕</button>
     <div class="avatar" style="background:${c.color}">${c.initials}</div>
@@ -385,11 +391,11 @@ function openCaregiver(name){
     <p class="bio">${c.bio}</p>
     <hr class="divider">
     <h3 style="font-size:16px;margin-bottom:10px;">Book ${c.name.split(' ')[0]}</h3>
-    <div class="form-group"><label>Which pet</label>
+    <div class="form-group"><label for="bk-pet">Which pet</label>
     <select id="bk-pet">${myPets.map(p=>`<option>${escapeHtml(p.name)}</option>`).join('') || '<option>Add a pet first</option>'}</select></div>
-    <div class="form-group"><label>Date</label><input type="date" id="bk-date"></div>
-    <div class="form-group"><label>Time</label><input type="time" id="bk-time"></div>
-    <div class="form-group"><label>Note for caregiver</label><textarea id="bk-notes" placeholder="Gate code, timing preferences, anything to know..."></textarea></div>
+    <div class="form-group"><label for="bk-date">Date</label><input type="date" id="bk-date" min="${minDate}" required></div>
+    <div class="form-group"><label for="bk-time">Time</label><input type="time" id="bk-time" required></div>
+    <div class="form-group"><label for="bk-notes">Note for caregiver</label><textarea id="bk-notes" placeholder="Gate code, timing preferences, anything to know..."></textarea></div>
     <button class="btn btn-primary" style="margin-top:16px;width:100%;" id="send-booking-btn" data-name="${c.name}">Send booking request</button>
   `;
   document.getElementById('overlay').classList.add('active');
@@ -398,7 +404,9 @@ function openCaregiver(name){
     const pet = document.getElementById('bk-pet');
     if(!pet || pet.value === 'Add a pet first'){ showToast('Please add a pet first'); return; }
     const date = document.getElementById('bk-date');
-    if(!date.value){ showToast('Please select a date'); return; }
+    if(!date.value || date.value < minDate){ showToast('Please select today or a future date'); return; }
+    const time = document.getElementById('bk-time');
+    if(!time.value){ showToast('Please select a time'); return; }
     closeModal();
     showToast(`Booking request sent to ${c.name.split(' ')[0]} 🐾`);
   });
