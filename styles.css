@@ -1072,6 +1072,17 @@ textarea {
   font-size: 22px;
 }
 
+.pet-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.pet-remove {
+  flex: none;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
 .pet-card h3 {
   font-size: 16px;
 }

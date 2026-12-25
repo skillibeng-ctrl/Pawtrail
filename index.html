@@ -357,11 +357,21 @@ function renderPets(){
     container.innerHTML = `<div class="empty-state"><p>No pets added yet. Add your first pet below!</p></div>`;
     return;
   }
-  container.innerHTML = myPets.map(p => `
+  container.innerHTML = myPets.map((p, index) => `
     <div class="pet-card">
       <div class="pet-icon">${petIcon(escapeHtml(p.species))}</div>
-      <div><h3>${escapeHtml(p.name)}</h3><div class="mono">${escapeHtml(p.breed)} · ${escapeHtml(p.age)}</div><p>${escapeHtml(p.notes || 'No care notes yet.')}</p></div>
+      <div class="pet-details"><h3>${escapeHtml(p.name)}</h3><div class="mono">${escapeHtml(p.breed)} · ${escapeHtml(p.age)}</div><p>${escapeHtml(p.notes || 'No care notes yet.')}</p></div>
+      <button type="button" class="btn btn-ghost pet-remove" data-pet-index="${index}" aria-label="Remove ${escapeHtml(p.name)}">Remove</button>
     </div>`).join('');
+}
+
+function removePet(index){
+  const pet = myPets[index];
+  if(!pet) return;
+  myPets.splice(index, 1);
+  localStorage.setItem(petsStorageKey, JSON.stringify(myPets));
+  renderPets();
+  showToast(`${pet.name}'s profile was removed`);
 }
 
 function showToast(text){
@@ -492,6 +502,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Add pet
   document.getElementById('add-pet-btn').addEventListener('click', addPet);
+  document.getElementById('pet-list').addEventListener('click', event => {
+    const button = event.target.closest('[data-pet-index]');
+    if(button) removePet(Number(button.dataset.petIndex));
+  });
 
   // Signup
   document.getElementById('path-owner').addEventListener('click', () => selectPath('owner'));
