@@ -264,9 +264,29 @@ const caregivers = [
   {name:"Sean Ibrahim", initials:"SI", color:"#B5533C", tags:["Dog Walking","Pet Sitting"], rate:"$25/visit", rating:4.6, reviews:17, location:"Windsor Terrace · 1.3 mi", bio:"Weekend and evening availability. I'm best with high-energy dogs who need a real run, not just a stroll."},
 ];
 
-let myPets = [
+const defaultPets = [
   {name:"Biscuit", species:"Dog", breed:"Golden Retriever", age:"3 years", notes:"Feeds twice daily, nervous around bikes, loves the dog park."},
 ];
+const petsStorageKey = 'pawtrail-pets';
+
+function loadPets(){
+  const savedPets = localStorage.getItem(petsStorageKey);
+  if(savedPets === null) return defaultPets;
+
+  try {
+    const pets = JSON.parse(savedPets);
+    if(!Array.isArray(pets) || pets.some(p => !p || typeof p.name !== 'string')) {
+      throw new Error('Saved pet profiles have an invalid format');
+    }
+    return pets;
+  } catch(error) {
+    console.error('Could not load saved pet profiles; restoring the starter profile.', error);
+    localStorage.removeItem(petsStorageKey);
+    return defaultPets;
+  }
+}
+
+let myPets = loadPets();
 
 let activeFilter = "All";
 let selectedPath = null;
@@ -319,6 +339,16 @@ function petIcon(species){
   return icons[species] || '🐾';
 }
 
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
 function renderPets(){
   const container = document.getElementById('pet-list');
   if(myPets.length === 0){
@@ -327,8 +357,8 @@ function renderPets(){
   }
   container.innerHTML = myPets.map(p => `
     <div class="pet-card">
-      <div class="pet-icon">${petIcon(p.species)}</div>
-      <div><h3>${p.name}</h3><div class="mono">${p.breed} · ${p.age}</div><p>${p.notes || 'No care notes yet.'}</p></div>
+      <div class="pet-icon">${petIcon(escapeHtml(p.species))}</div>
+      <div><h3>${escapeHtml(p.name)}</h3><div class="mono">${escapeHtml(p.breed)} · ${escapeHtml(p.age)}</div><p>${escapeHtml(p.notes || 'No care notes yet.')}</p></div>
     </div>`).join('');
 }
 
@@ -354,7 +384,7 @@ function openCaregiver(name){
     <hr class="divider">
     <h3 style="font-size:16px;margin-bottom:10px;">Book ${c.name.split(' ')[0]}</h3>
     <div class="form-group"><label>Which pet</label>
-    <select id="bk-pet">${myPets.map(p=>`<option>${p.name}</option>`).join('') || '<option>Add a pet first</option>'}</select></div>
+    <select id="bk-pet">${myPets.map(p=>`<option>${escapeHtml(p.name)}</option>`).join('') || '<option>Add a pet first</option>'}</select></div>
     <div class="form-group"><label>Date</label><input type="date" id="bk-date"></div>
     <div class="form-group"><label>Time</label><input type="time" id="bk-time"></div>
     <div class="form-group"><label>Note for caregiver</label><textarea id="bk-notes" placeholder="Gate code, timing preferences, anything to know..."></textarea></div>
@@ -384,6 +414,7 @@ function addPet(){
     age: document.getElementById('pf-age').value || 'Unknown age',
     notes: document.getElementById('pf-notes').value
   });
+  localStorage.setItem(petsStorageKey, JSON.stringify(myPets));
   ['pf-name','pf-breed','pf-age','pf-notes'].forEach(id => document.getElementById(id).value = '');
   renderPets();
   showToast(name + "'s profile was added 🐾");
